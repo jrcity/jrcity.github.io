@@ -2,16 +2,16 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react'
-import { getPost, formatDate, readingTime } from '@/lib/blog'
-import { PostInteractions } from '@/(components)/ui/post-interactions'
+import { getAllSlugs, getPost, formatDate, readingTime } from '@/lib/blog'
 import { ShareButtons } from '@/(components)/ui/share-buttons'
 
 const baseUrl = process.env.NODE_ENV === 'production'
-  ? 'https://redemption-chi.vercel.app'
+  ? 'https://jrcity.github.io'
   : 'http://localhost:3000'
 
-// Views/likes/comments change per request — render dynamically
-export const dynamic = 'force-dynamic'
+export function generateStaticParams() {
+  return getAllSlugs().map((slug) => ({ slug }))
+}
 
 export async function generateMetadata({
   params,
@@ -121,8 +121,6 @@ export default async function BlogPost({ params }: { params: { slug: string } })
             className="blog-content text-gray-300 prose dark:prose-invert max-w-none"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
-
-          <PostInteractions slug={post.slug} />
         </article>
       </div>
     </div>

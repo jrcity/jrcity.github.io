@@ -4,15 +4,15 @@
 
 **Senior Fullstack Engineer · System Architect · CTO Mindset**
 
-A sleek, animated developer portfolio showcasing production-grade projects, architectural philosophy, and a career timeline — built with Next.js 14) and deployed to GitHub Pages.
+A sleek, animated developer portfolio showcasing production-grade projects, architectural philosophy, technical essays, and a career timeline — built with Next.js 14 and statically exported to GitHub Pages.
 
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-10-FF0055?logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![Deployed on GitHub Pages](https://img.shields.io/badge/Live-GitHub_Pages-222?logo=github)](https://jrcity.github.io/my-portfolio)
+[![Deployed on GitHub Pages](https://img.shields.io/badge/Live-GitHub_Pages-222?logo=github)](https://jrcity.github.io/)
 
-[**View Live →**](https://jrcity.github.io/my-portfolio)
+[**View Live →**](https://jrcity.github.io/)
 
 </div>
 
@@ -120,6 +120,8 @@ Create a `.env.local` file in the root directory:
 # (Optional) GitHub API token for project stats
 GITHUB_TOKEN=your_github_token
 ```
+
+> **Note:** The previous full-stack version (with Prisma/Neon PostgreSQL, AI chat widget, admin dashboard, and dynamic blog interactions) is preserved on the `fullstack-backup` branch.
 
 ### Build & Export
 

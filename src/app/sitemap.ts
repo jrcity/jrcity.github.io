@@ -4,7 +4,7 @@ import { getPostMetas } from '@/lib/blog'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NODE_ENV === 'production'
-    ? 'https://redemption-chi.vercel.app'
+    ? 'https://jrcity.github.io'
     : 'http://localhost:3000'
 
   const projectUrls: MetadataRoute.Sitemap = privateProjects.map((project) => ({

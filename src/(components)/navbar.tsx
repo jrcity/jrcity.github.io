@@ -23,12 +23,12 @@ export default function Navbar() {
   }, [])
 
   const navItems = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#projects', label: 'Projects' },
+    { href: '/#home', label: 'Home' },
+    { href: '/#about', label: 'About' },
+    { href: '/#projects', label: 'Projects' },
     { href: '/blog', label: 'Blog' },
-    { href: '#sandbox', label: 'Sandbox' },
-    { href: '#contact', label: 'Contact' },
+    { href: '/#sandbox', label: 'Sandbox' },
+    { href: '/#contact', label: 'Contact' },
   ]
 
   return (

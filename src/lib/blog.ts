@@ -1,6 +1,10 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
 import { remark } from 'remark'
 import html from 'remark-html'
-import { prisma } from '@/lib/prisma'
+
+const BLOG_DIR = path.join(process.cwd(), 'src', 'content', 'blog')
 
 export interface PostMeta {
   slug: string
@@ -14,104 +18,53 @@ export interface Post extends PostMeta {
   contentHtml: string
 }
 
-export interface AdminPost {
-  id: string
-  slug: string
-  title: string
-  description: string
-  content: string
-  tags: string[]
-  published: boolean
-  publishedAt: string | null
-  views: number
-  likes: number
-  comments: number
-  createdAt: string
+export function getAllSlugs(): string[] {
+  if (!fs.existsSync(BLOG_DIR)) return []
+  return fs
+    .readdirSync(BLOG_DIR)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => file.replace(/\.md$/, ''))
 }
 
-// Published posts, newest first. Fail-safe so a cold/unreachable database
-// never breaks rendering of the site.
-export async function getPostMetas(options?: { includeDrafts?: boolean }): Promise<PostMeta[]> {
-  try {
-    const posts = await prisma.post.findMany({
-      where: options?.includeDrafts ? undefined : { published: true },
-      orderBy: { publishedAt: 'desc' },
-      select: { slug: true, title: true, description: true, publishedAt: true, createdAt: true, tags: true },
-    })
-
-    return posts.map((post) => ({
-      slug: post.slug,
-      title: post.title,
-      description: post.description,
-      date: (post.publishedAt ?? post.createdAt).toISOString(),
-      tags: post.tags,
-    }))
-  } catch {
-    return []
-  }
-}
-
-export async function getPost(slug: string, options?: { includeDrafts?: boolean }): Promise<Post | null> {
-  try {
-    const post = await prisma.post.findUnique({
-      where: { slug },
-    })
-
-    if (!post) return null
-    if (!post.published && !options?.includeDrafts) return null
-
-    
-    let contentHtml = post.content
-    // If it doesn't look like HTML from TipTap, it might be old markdown
-    if (!post.content.trim().startsWith('<')) {
-      const processed = await remark().use(html).process(post.content)
-      contentHtml = processed.toString()
-    }
-
+export async function getPostMetas(): Promise<PostMeta[]> {
+  const slugs = getAllSlugs()
+  const posts = slugs.map((slug) => {
+    const filePath = path.join(BLOG_DIR, `${slug}.md`)
+    const raw = fs.readFileSync(filePath, 'utf8')
+    const { data } = matter(raw)
 
     return {
-      slug: post.slug,
-      title: post.title,
-      description: post.description,
-      date: (post.publishedAt ?? post.createdAt).toISOString(),
-      tags: post.tags,
-      contentHtml,
+      slug,
+      title: String(data.title ?? slug),
+      description: String(data.description ?? ''),
+      date: data.date ? new Date(String(data.date)).toISOString() : '',
+      tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     }
-  } catch {
-    return null
-  }
-}
-
-export async function getAdminPosts(): Promise<AdminPost[]> {
-  const posts = await prisma.post.findMany({
-    orderBy: { createdAt: 'desc' },
-    include: { _count: { select: { comments: true } } },
   })
 
-  return posts.map((post) => ({
-    id: post.id,
-    slug: post.slug,
-    title: post.title,
-    description: post.description,
-    content: post.content,
-    tags: post.tags,
-    published: post.published,
-    publishedAt: post.publishedAt?.toISOString() ?? null,
-    views: post.views,
-    likes: post.likes,
-    comments: post._count.comments,
-    createdAt: post.createdAt.toISOString(),
-  }))
+  return posts.sort((a, b) => {
+    const dateA = a.date ? new Date(a.date).getTime() : 0
+    const dateB = b.date ? new Date(b.date).getTime() : 0
+    return dateB - dateA
+  })
 }
 
-export function slugify(title: string): string {
-  return title
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/[\s_]+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
+export async function getPost(slug: string): Promise<Post | null> {
+  const filePath = path.join(BLOG_DIR, `${slug}.md`)
+  if (!fs.existsSync(filePath)) return null
+
+  const raw = fs.readFileSync(filePath, 'utf8')
+  const { data, content } = matter(raw)
+  const processed = await remark().use(html).process(content)
+
+  return {
+    slug,
+    title: String(data.title ?? slug),
+    description: String(data.description ?? ''),
+    date: data.date ? new Date(String(data.date)).toISOString() : '',
+    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    contentHtml: processed.toString(),
+  }
 }
 
 export function formatDate(isoDate: string): string {

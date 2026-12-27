@@ -2,15 +2,13 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { ThemeProvider } from '@/(components)/theme-provider'
 import { Toaster } from '@/(components)/ui/toast'
-import { ChatWidget } from '@/(components)/ui/chat-widget'
-import { Analytics } from '@vercel/analytics/react'
 import { CommandPalette } from '@/(components)/command-palette'
 import { getPostMetas } from '@/lib/blog'
 import './globals.css'
 
 // Define the base URL for your site
 const baseUrl = process.env.NODE_ENV === 'production'
-  ? 'https://redemption-chi.vercel.app'
+  ? 'https://jrcity.github.io'
   : 'http://localhost:3000'
 
 export const metadata: Metadata = {
@@ -147,7 +145,6 @@ export default async function RootLayout({
         <ThemeProvider>
           {children}
           <Toaster />
-          <ChatWidget />
           <CommandPalette
             posts={posts.map((p) => ({
               slug: p.slug,
@@ -155,7 +152,6 @@ export default async function RootLayout({
               tags: p.tags,
             }))}
           />
-          <Analytics />
         </ThemeProvider>
       </body>
     </html>

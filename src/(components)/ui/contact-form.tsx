@@ -40,10 +40,22 @@ export default function ContactForm() {
     setSubmitState('submitting')
     setErrorMsg('')
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
     const autoreplyTemplateId = process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+
+    if (!serviceId || !templateId || !publicKey) {
+      const mailtoSubject = encodeURIComponent(`[${formData.subject}] from ${formData.name}`)
+      const mailtoBody = encodeURIComponent(`${formData.message}\n\n— ${formData.name} (${formData.email})`)
+      window.location.href = `mailto:redemptionjonathan1@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`
+      setSubmitState('success')
+      setTimeout(() => {
+        setSubmitState('idle')
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      }, 4000)
+      return
+    }
 
     const templateParams = {
       name: formData.name,

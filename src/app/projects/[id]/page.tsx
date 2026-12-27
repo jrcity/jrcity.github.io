@@ -5,7 +5,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 const baseUrl = process.env.NODE_ENV === 'production'
-  ? 'https://redemption-chi.vercel.app'
+  ? 'https://jrcity.github.io'
   : 'http://localhost:3000'
 
 export async function generateStaticParams() {

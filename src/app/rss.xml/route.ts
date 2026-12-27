@@ -1,7 +1,9 @@
 import { getPostMetas } from '@/lib/blog'
 
+export const dynamic = 'force-static'
+
 const baseUrl = process.env.NODE_ENV === 'production'
-  ? 'https://redemption-chi.vercel.app'
+  ? 'https://jrcity.github.io'
   : 'http://localhost:3000'
 
 function escapeXml(value: string): string {

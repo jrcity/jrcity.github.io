@@ -9,7 +9,7 @@ import Contact from "@/(components)/sections/contact";
 import ParticleBackground from "@/(components)/ui/partical-background";
 
 const baseUrl = process.env.NODE_ENV === 'production'
-  ? 'https://redemption-chi.vercel.app'
+  ? 'https://jrcity.github.io'
   : 'http://localhost:3000'
 
 // WebSite + ProfessionalService structured data for rich search results
