@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /_next/
+Allow: /
+
+# Sitemap
+Sitemap: https://jrcity.github.io/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1

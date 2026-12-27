@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Redemption Jonathan — Blog</title>
+    <link>https://jrcity.github.io/blog</link>
+    <description>Essays on software architecture, system design, and the engineering decisions behind real production systems.</description>
+    <language>en</language>
+    <atom:link href="https://jrcity.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    
+    <item>
+      <title>Designing RBAC That Survives Contact with Healthcare Reality</title>
+      <link>https://jrcity.github.io/blog/rbac-healthcare-platforms</link>
+      <guid isPermaLink="true">https://jrcity.github.io/blog/rbac-healthcare-platforms</guid>
+      <description>How I built a role-based access system for a multi-tenant healthcare platform where getting permissions wrong wasn&apos;t an option — and the trade-offs I made along the way.</description>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Architecture</category><category>Security</category><category>Node.js</category><category>Healthcare</category>
+    </item>
+    <item>
+      <title>Refreshing Tokens Without a Stampede: Support24&apos;s Axios Interceptor</title>
+      <link>https://jrcity.github.io/blog/support24-token-refresh-interceptor</link>
+      <guid isPermaLink="true">https://jrcity.github.io/blog/support24-token-refresh-interceptor</guid>
+      <description>How Support24&apos;s frontend refreshes an expired access token exactly once, even when five requests hit a 401 at the same moment — using a single Axios interceptor and a small request queue.</description>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
+      <category>React</category><category>TypeScript</category><category>Axios</category><category>Frontend Architecture</category><category>Authentication</category>
+    </item>
+    <item>
+      <title>One Interface, Three Payment Gateways: Cashworx&apos;s Payment Layer</title>
+      <link>https://jrcity.github.io/blog/cashworx-payment-gateway-architecture</link>
+      <guid isPermaLink="true">https://jrcity.github.io/blog/cashworx-payment-gateway-architecture</guid>
+      <description>How Cashworx&apos;s API abstracts multiple payment gateways — its own settlement gateway, Paystack, and Flutterwave — behind one interface, with config-driven fallback and vendor status normalization.</description>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Laravel</category><category>PHP</category><category>Payment Systems</category><category>System Design</category><category>Fintech</category>
+    </item>
+    <item>
+      <title>Abstracting Payment Gateways with the Strategy Pattern</title>
+      <link>https://jrcity.github.io/blog/strategy-pattern-payment-gateways</link>
+      <guid isPermaLink="true">https://jrcity.github.io/blog/strategy-pattern-payment-gateways</guid>
+      <description>A government-scale tax platform can&apos;t afford vendor lock-in. How a decoupled PaymentGatewayManager let us swap providers, add payment channels, and keep API contracts honest.</description>
+      <pubDate>Wed, 05 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Architecture</category><category>Laravel</category><category>Fintech</category><category>Design Patterns</category>
+    </item>
+    <item>
+      <title>In Defense of the Boring Monolith: Service Layers in Express</title>
+      <link>https://jrcity.github.io/blog/in-defense-of-the-boring-monolith</link>
+      <guid isPermaLink="true">https://jrcity.github.io/blog/in-defense-of-the-boring-monolith</guid>
+      <description>Everyone tells you to reach for microservices. Here&apos;s why a well-structured Express monolith with a strict service layer was the right call for a production healthcare platform.</description>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
+      <category>Node.js</category><category>Architecture</category><category>Express</category><category>Engineering Leadership</category>
+    </item>
+    <item>
+      <title>One Shift, Many Workers: Modeling Aggregate Status in Support24</title>
+      <link>https://jrcity.github.io/blog/support24-multi-worker-shift-status</link>
+      <guid isPermaLink="true">https://jrcity.github.io/blog/support24-multi-worker-shift-status</guid>
+      <description>How Support24&apos;s scheduling engine derives a single shift status from several independent worker assignment statuses, and why recurring shifts propagate data but not status.</description>
+      <pubDate>Wed, 22 Jul 2026 00:00:00 GMT</pubDate>
+      <category>TypeScript</category><category>Node.js</category><category>MongoDB</category><category>System Design</category><category>Domain Modeling</category>
+    </item>
+  </channel>
+</rss>
