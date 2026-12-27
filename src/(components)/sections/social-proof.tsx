@@ -89,7 +89,7 @@ export default function SocialProof() {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="mt-16"
           >
-            <div className={`grid grid-cols-1 ${testimonials.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-6`}>
+            <div className={`grid grid-cols-1 ${testimonials.length >= 3 ? 'md:grid-cols-2 lg:grid-cols-3' : testimonials.length === 2 ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-6`}>
               {testimonials.map((t) => (
                 <div
                   key={t.id}
