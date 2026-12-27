@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Users, Building2, Globe2, Briefcase } from 'lucide-react'
+import { Users, Building2, Globe2, Briefcase, Quote } from 'lucide-react'
+import testimonialsData from '@/data/testimonials.json'
 
 const stats = [
   {
@@ -26,6 +27,17 @@ const stats = [
   }
 ]
 
+type Testimonial = {
+  id: string
+  name: string
+  role: string | null
+  company: string | null
+  message: string
+  createdAt: string
+}
+
+const testimonials: Testimonial[] = testimonialsData
+
 export default function SocialProof() {
   return (
     <section className="py-20 relative overflow-hidden bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
@@ -41,7 +53,7 @@ export default function SocialProof() {
             Proven <span className="text-gradient">Impact</span>
           </h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Metrics and numbers that showcase the scale and reliability of the systems I&apos;ve engineered.
+            Metrics and recommendations from teams I&apos;ve shipped production systems with.
           </p>
         </motion.div>
 
@@ -68,27 +80,42 @@ export default function SocialProof() {
           ))}
         </div>
 
-        {/* Testimonial */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          className="mt-20 text-center"
-        >
-          <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-3xl mx-auto shadow-xl border border-gray-100 dark:border-gray-700 relative">
-            <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-white/10 border border-white/20 backdrop-blur-sm text-white w-12 h-12 rounded-full flex items-center justify-center text-2xl font-serif">
-              &quot;
+        {/* Verified Testimonials (snapshot synced from Neon DB) */}
+        {testimonials.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="mt-16"
+          >
+            <div className={`grid grid-cols-1 ${testimonials.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-6`}>
+              {testimonials.map((t) => (
+                <div
+                  key={t.id}
+                  className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-100 dark:border-gray-700 relative flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-10 h-10 rounded-full bg-purple-500/15 border border-purple-500/30 flex items-center justify-center mb-5">
+                      <Quote className="w-4 h-4 text-purple-400" />
+                    </div>
+                    <p className="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line mb-6">
+                      {t.message}
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
+                    <h4 className="font-bold text-gray-900 dark:text-white">{t.name}</h4>
+                    <p className="text-sm text-purple-500">
+                      {t.role}
+                      {t.role && t.company ? ' · ' : ''}
+                      {t.company}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 italic mb-6 mt-4">
-              &quot;Jonathan brings a CTO-level mindset to every project. His ability to architect scalable solutions while maintaining clean code is unparalleled. He doesn&apos;t just write code; he builds robust systems that stand the test of time.&quot;
-            </p>
-            <div>
-              <h4 className="font-bold text-gray-900 dark:text-white">Engineering Director</h4>
-              <p className="text-sm text-purple-500">Global Tech Enterprise</p>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        )}
       </div>
     </section>
   )

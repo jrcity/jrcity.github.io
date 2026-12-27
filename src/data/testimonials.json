@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cmtzzf13g000004jqhoa36dpz",
+    "name": "Samuel Asuquo",
+    "role": "CEO",
+    "company": "Preneuxx",
+    "message": "Redemption Jonathan worked on Jollivry, a React Native (Expo) eatery application connecting users with restaurants for a seamless ordering and delivery experience. He was responsible for the UI design and for wiring push notifications across both iOS and Android — no small task given how differently the two platforms handle delivery, permissions, and background behavior.\n\nWhat stood out was how he treated design and engineering as one problem rather than two: the interface had to feel smooth, and the notification layer had to actually be dependable enough to back that experience up with real-time order and delivery updates. He didn't treat either half as an afterthought.\n\nI'd recommend Redemption to any team building consumer-facing mobile products where both visual design sense and the engineering discipline to ship reliable cross-platform features matter.",
+    "createdAt": "2026-09-13T15:41:41.836Z"
+  },
+  {
+    "id": "cmtzyiz7f000004l6usv9vf0u",
+    "name": "Eze Peter David",
+    "role": "Project Manager",
+    "company": "Vorbtech Innovative Solutions",
+    "message": "I had the opportunity to work with Redemption Jonathan and was impressed by his approach to software engineering, problem-solving, and system design. He is a thoughtful and highly capable full-stack engineer who understands not only how to build features, but also how to think about scalability, maintainability, and real-world business requirements.\n\nRedemption consistently demonstrates strong technical ownership, attention to detail, and a willingness to take on complex engineering challenges. He communicates well, learns quickly, and approaches problems with a mindset focused on building reliable and practical solutions.\n\nI would confidently recommend Redemption to any team looking for a dedicated software engineer who can contribute across the stack and bring a strong engineering mindset to the work.",
+    "createdAt": "2026-09-13T15:16:46.395Z"
+  }
+]

@@ -4,7 +4,10 @@ export interface Project {
   description: string
   image: string
   stack: string[]
-  category: 'fullstack' | 'mobile' | 'web' | 'api'| 'ai'|string
+  category: 'fullstack' | 'mobile' | 'web' | 'api' | 'ai' | 'web3' | 'robotics-iot' | 'cli-tools' | string
+  categories?: string[]
+  repoName?: string
+  defaultBranch?: string
   github?: string | null
   demo?: string | null
   tags: string[]
